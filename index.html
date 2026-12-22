@@ -24,6 +24,14 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" crossorigin href="/assets/styles-DJW2NWPA.css">
+    <style>
+      .article-teaser{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:1.4rem 2.2rem;align-items:center}
+      .article-teaser-thumb{display:block}
+      .article-teaser-thumb img{width:100%;aspect-ratio:4 / 5;object-fit:cover;object-position:center 45%}
+      .article-teaser h2{font-size:clamp(1.45rem,3vw,1.9rem)}
+      .article-teaser p{margin:0}
+      @media(max-width:800px){.article-teaser{grid-template-columns:1fr}.article-teaser-thumb{max-width:14rem}}
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,6 +43,7 @@
         <nav class="site-nav" aria-label="Primary">
           <a href="/" aria-current="page">Issue No. 1</a>
           <a href="/vintage-swap/">The Vintage Swap</a>
+          <a href="/articles/">Articles</a>
           <a href="/about/">About</a>
           <a href="/disclosure/">Disclosure</a>
         </nav>
@@ -345,6 +354,30 @@
         </div>
       </article>
 
+      <section class="editor-note wrap" aria-labelledby="articles-teaser">
+        <div class="panel article-teaser">
+          <a class="article-teaser-thumb" href="/articles/vintage-rolex-5513-1680-1665/" tabindex="-1" aria-hidden="true">
+            <img
+              src="/images/rolex-1665-drsd.jpg"
+              width="640"
+              height="1100"
+              alt=""
+              loading="lazy"
+            />
+          </a>
+          <div>
+            <p class="eyebrow">Articles · Vintage Watches · December 22, 2026</p>
+            <h2 id="articles-teaser">Three Acrylic Divers: The Rolex Submariner 5513, Submariner Date 1680, and Sea-Dweller 1665</h2>
+            <p>
+              Matte dials, domed plexi, and the years when a Rolex dive watch was still a tool first. A brief history of three acrylic-crystal Rolexes, why each one still matters, and what to look for if you ever get the chance to buy one.
+            </p>
+            <div class="actions">
+              <a class="btn btn-forest" href="/articles/vintage-rolex-5513-1680-1665/">Read the vintage Rolex feature</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="editor-note wrap" aria-labelledby="swap-teaser">
         <div class="panel">
           <p class="eyebrow">The Vintage Swap</p>
@@ -373,6 +406,7 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="/">Issue No. 1</a>
           <a href="/vintage-swap/">The Vintage Swap</a>
+          <a href="/articles/">Articles</a>
           <a href="/about/">About</a>
           <a href="/disclosure/">Disclosure</a>
           <a href="/privacy/">Privacy Policy</a>
