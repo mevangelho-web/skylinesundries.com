@@ -23,6 +23,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" crossorigin href="/assets/styles-DJW2NWPA.css">
+      <style>
+      .visitor-counter{margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);font-family:var(--serif);font-size:.9rem;font-variant:small-caps;letter-spacing:.12em;color:var(--ink-soft)}
+      .visitor-counter [data-visitor-count]{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.06em}
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -137,6 +141,34 @@
           <a href="/privacy/">Privacy Policy</a>
         </nav>
       </div>
-    </footer>
+        <div class="wrap">
+      <p class="visitor-counter" data-visitor-counter hidden>Visitors: <span data-visitor-count></span></p>
+      <script>
+        (function () {
+          var box = document.querySelector("[data-visitor-counter]");
+          if (!box || !window.fetch) return;
+          var out = box.querySelector("[data-visitor-count]");
+          var base = "https://abacus.jasoncameron.dev/";
+          var key = "skylinesundries-com/visitors";
+          var seen = false;
+          try { seen = sessionStorage.getItem("ss-visited") === "1"; } catch (e) {}
+          function show(n) {
+            if (typeof n !== "number" || !isFinite(n)) return;
+            out.textContent = n.toLocaleString("en-US");
+            box.hidden = false;
+          }
+          function getCount(r) { return r.ok ? r.json() : Promise.reject(r.status); }
+          fetch(base + (seen ? "get/" : "hit/") + key)
+            .then(getCount)
+            .catch(function () { return seen ? Promise.reject() : fetch(base + "get/" + key).then(getCount); })
+            .then(function (d) {
+              show(d && d.value);
+              try { sessionStorage.setItem("ss-visited", "1"); } catch (e) {}
+            })
+            .catch(function () {});
+        })();
+      </script>
+      </div>
+  </footer>
   </body>
 </html>
