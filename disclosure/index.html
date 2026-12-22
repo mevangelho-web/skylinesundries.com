@@ -23,6 +23,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" crossorigin href="/assets/styles-DJW2NWPA.css">
+      <style>
+      .visitor-counter{margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);font-family:var(--serif);font-size:.9rem;font-variant:small-caps;letter-spacing:.12em;color:var(--ink-soft)}
+      .visitor-counter [data-visitor-count]{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.06em}
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +40,7 @@
           <a href="/vintage-swap/">The Vintage Swap</a>
           <a href="/articles/">Articles</a>
           <a href="/about/">About</a>
+          <a href="/advertise/">Advertise</a>
           <a href="/disclosure/" aria-current="page">Disclosure</a>
         </nav>
       </div>
@@ -95,6 +100,26 @@
           <h3>Find VI · Cast iron skillet over a fire pit</h3>
           <p>Anshu A on Unsplash. Unsplash License. Mood image for cast iron and hearth.</p>
         </article>
+        <article>
+          <h3>Article · Rolex Submariner 5513</h3>
+          <p>hypophyse / Flickr, via Wikimedia Commons. <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>. Used in &ldquo;Three Acrylic Divers.&rdquo;</p>
+        </article>
+        <article>
+          <h3>Article · Rolex Submariner Date 1680 Red Submariner</h3>
+          <p>section215, Wikimedia Commons. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Used in &ldquo;Three Acrylic Divers.&rdquo;</p>
+        </article>
+        <article>
+          <h3>Article · Denim trucker jacket</h3>
+          <p>NikosLikomitros, <a href="https://commons.wikimedia.org/wiki/File:Jean_jacket.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>. Used in &ldquo;Broken In, Not Worn Out: Vintage &amp; Heritage Denim and Leather Jackets.&rdquo;</p>
+        </article>
+        <article>
+          <h3>Article · Redline selvedge denim detail</h3>
+          <p>Liface, <a href="https://commons.wikimedia.org/wiki/File:Selvagedenim.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Used in &ldquo;Broken In, Not Worn Out: Vintage &amp; Heritage Denim and Leather Jackets.&rdquo;</p>
+        </article>
+        <article>
+          <h3>Article · Black leather motorcycle jacket</h3>
+          <p>Sand, <a href="https://commons.wikimedia.org/wiki/File:Perfecto01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Public Domain. Used in &ldquo;Broken In, Not Worn Out: Vintage &amp; Heritage Denim and Leather Jackets.&rdquo;</p>
+        </article>
       </div>
     </main>
 
@@ -113,10 +138,39 @@
           <a href="/vintage-swap/">The Vintage Swap</a>
           <a href="/articles/">Articles</a>
           <a href="/about/">About</a>
+          <a href="/advertise/">Advertise</a>
           <a href="/disclosure/">Disclosure</a>
           <a href="/privacy/">Privacy Policy</a>
         </nav>
       </div>
-    </footer>
+        <div class="wrap">
+      <p class="visitor-counter" data-visitor-counter hidden>Visitors: <span data-visitor-count></span></p>
+      <script>
+        (function () {
+          var box = document.querySelector("[data-visitor-counter]");
+          if (!box || !window.fetch) return;
+          var out = box.querySelector("[data-visitor-count]");
+          var base = "https://abacus.jasoncameron.dev/";
+          var key = "skylinesundries-com/visitors";
+          var seen = false;
+          try { seen = sessionStorage.getItem("ss-visited") === "1"; } catch (e) {}
+          function show(n) {
+            if (typeof n !== "number" || !isFinite(n)) return;
+            out.textContent = n.toLocaleString("en-US");
+            box.hidden = false;
+          }
+          function getCount(r) { return r.ok ? r.json() : Promise.reject(r.status); }
+          fetch(base + (seen ? "get/" : "hit/") + key)
+            .then(getCount)
+            .catch(function () { return seen ? Promise.reject() : fetch(base + "get/" + key).then(getCount); })
+            .then(function (d) {
+              show(d && d.value);
+              try { sessionStorage.setItem("ss-visited", "1"); } catch (e) {}
+            })
+            .catch(function () {});
+        })();
+      </script>
+      </div>
+  </footer>
   </body>
 </html>
