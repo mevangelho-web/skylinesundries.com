@@ -38,6 +38,10 @@
       .nav-join-btn:hover{background:var(--ink);color:var(--paper) !important}
       .swap-cta-banner{margin:1.5rem 0 2rem;padding:1.35rem 1.5rem;border:1px solid var(--rule);background:var(--paper-warm,#f6f3ec);border-radius:4px}
       .swap-cta-banner .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+      .photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-bottom:1.5rem}
+      .photo-pair figure{margin:0}
+      .photo-pair img{width:100%;aspect-ratio:4 / 3;object-fit:cover;display:block}
+      @media(max-width:720px){.photo-pair{grid-template-columns:1fr}}
       .visitor-counter [data-visitor-count]{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.06em}
     </style>
   </head>
@@ -240,40 +244,54 @@
         <div class="find-head">
           <div>
             <p class="find-kicker">Find IV · Classic Rides &amp; Bikes</p>
-            <h2>1941 Schwinn Model C &amp; Air-Cooled BMW Boxers</h2>
+            <h2>1949 Schwinn B6 &amp; Air-Cooled BMW Boxers</h2>
           </div>
-          <p class="price">Collector listings</p>
+          <p class="price">Collector rides</p>
         </div>
-        <figure>
-          <img
-            src="/images/bmw-r75.jpg"
-            width="1920"
-            height="1296"
-            alt="A white BMW R75/6 motorcycle at a city curb"
-            loading="lazy"
-          />
-          <figcaption class="photo-caption">
-            A white BMW R75/6 at a city curb. Photograph: Priwo, Wikimedia Commons, public domain.
-          </figcaption>
-        </figure>
+        <div class="photo-pair">
+          <figure>
+            <img
+              src="/images/schwinn-1949-b6.jpg"
+              width="1920"
+              height="1440"
+              alt="A two-tone green and ivory 1949 Schwinn B6 balloon-tire bicycle with springer fork and whitewall tires"
+              loading="lazy"
+            />
+            <figcaption class="photo-caption">
+              1949 Schwinn B6 in two-tone green and ivory. Photograph: Michael Evangelho, Skyline Sundries.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/images/bmw-r75.jpg"
+              width="1920"
+              height="1296"
+              alt="A white BMW R75/6 motorcycle at a city curb"
+              loading="lazy"
+            />
+            <figcaption class="photo-caption">
+              A white BMW R75/6 at a city curb. Photograph: Priwo, Wikimedia Commons, public domain.
+            </figcaption>
+          </figure>
+        </div>
         <div class="find-body">
           <div>
             <p>
-              Two machines from the same idea: keep it simple, keep it rolling. On The Classic and Antique Bicycle Exchange, a 1941 Schwinn Model C with original paint and the “AMC Flash” badge is listed Deal Or No Deal out of San Francisco — original aside from the tires and chain, honest patina, a bicycle that still tells the truth about 1941.
+              Two machines from the same idea: keep it simple, keep it rolling. The 1949 Schwinn B6 sits near the top of postwar American balloon-tire cruisers — heavy Chicago-built steel, a knee-action springer fork, horn tank, fender light, rear rack, and two-tone green and ivory paint that still looks right in the driveway more than seventy-five years on.
             </p>
             <p>
               Beside it, the 1970s air-cooled BMW R75/6 boxer twin: opposed cylinders, shaft drive, a motorcycle built to cross a continent without drama. Classic rides are worth keeping when the engineering is still visible.
             </p>
             <div class="actions">
-              <a class="btn btn-forest" href="https://thecabe.com/forum/threads/1941-schwinn-model-c.279326/" target="_blank" rel="noopener noreferrer">1941 Schwinn Model C on The CABE</a>
+              <a class="btn" href="/vintage-swap/">Browse The Vintage Swap</a>
               <a class="btn" href="https://bringatrailer.com/motorcycles/" target="_blank" rel="noopener noreferrer">Classic motorcycles at Bring a Trailer</a>
             </div>
           </div>
           <aside class="specs">
             <h3>What to look for</h3>
             <dl>
-              <div><dt>Schwinn</dt><dd>1941 Model C, original paint, “AMC Flash” badge</dd></div>
-              <div><dt>Listing</dt><dd>Deal Or No Deal on The CABE, San Francisco</dd></div>
+              <div><dt>Schwinn</dt><dd>1949 B6, springer fork, horn tank &amp; fender light</dd></div>
+              <div><dt>Era</dt><dd>Postwar Chicago balloon-tire cruiser</dd></div>
               <div><dt>BMW</dt><dd>1970s air-cooled R75/6 boxer twins</dd></div>
               <div><dt>Market</dt><dd>Bring a Trailer motorcycle auctions</dd></div>
             </dl>
