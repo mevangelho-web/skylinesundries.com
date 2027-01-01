@@ -49,17 +49,15 @@
       .ride-links{margin:0;padding:0;list-style:none;max-width:none;border-top:1px solid var(--rule)}
       .ride-links li{padding:.75rem 0;border-bottom:1px solid var(--rule);font-size:1.02rem;line-height:1.45}
       .ride-links a{font-weight:600}
+      .ride-photos{margin:0 0 1.5rem}
+      .ride-photos figure{margin:0}
+      .ride-photos img{width:100%;aspect-ratio:4 / 3;object-fit:cover;display:block}
+      .ride-lineup{margin:0 0 1.25rem}
       @media(max-width:800px){.ride-links li{font-size:.98rem}}
     </style>
       <style>
-            .nav-join-btn{border:1px solid var(--ink);background:transparent;color:var(--ink) !important;padding:.28rem .75rem;border-radius:2px;font-weight:600;text-decoration:none !important}
-      .nav-join-btn:hover{background:var(--ink);color:var(--paper) !important}
-      .swap-cta-banner{margin:1.5rem 0 2rem;padding:1.35rem 1.5rem;border:1px solid var(--rule);background:var(--paper-warm,#f6f3ec);border-radius:4px}
+            .swap-cta-banner{margin:1.5rem 0 2rem;padding:1.35rem 1.5rem;border:1px solid var(--rule);background:var(--paper-warm,#f6f3ec);border-radius:4px}
       .swap-cta-banner .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
-      .photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-bottom:1.5rem}
-      .photo-pair figure{margin:0}
-      .photo-pair img{width:100%;aspect-ratio:4 / 3;object-fit:cover;display:block}
-      @media(max-width:720px){.photo-pair{grid-template-columns:1fr}}
     </style>
   </head>
   <body>
@@ -266,32 +264,18 @@
           </div>
           <p class="price">Collector rides</p>
         </div>
-        <div class="photo-pair">
-          <figure>
-            <img
-              src="/images/schwinn-1949-b6.jpg"
-              width="1920"
-              height="1440"
-              alt="A two-tone green and ivory 1949 Schwinn B6 balloon-tire bicycle with springer fork and whitewall tires"
-              loading="lazy"
-            />
-            <figcaption class="photo-caption">
-              1949 Schwinn B6 in two-tone green and ivory. Photograph: Michael Evangelho, Skyline Sundries.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/images/bmw-r75.jpg"
-              width="1920"
-              height="1296"
-              alt="A white BMW R75/6 motorcycle at a city curb"
-              loading="lazy"
-            />
-            <figcaption class="photo-caption">
-              A white BMW R75/6 at a city curb. Photograph: Priwo, Wikimedia Commons, public domain.
-            </figcaption>
-          </figure>
-        </div>
+        <figure>
+          <img
+            src="/images/bmw-r75.jpg"
+            width="1920"
+            height="1296"
+            alt="A white BMW R75/6 motorcycle at a city curb"
+            loading="lazy"
+          />
+          <figcaption class="photo-caption">
+            A white BMW R75/6 at a city curb. Photograph: Priwo, Wikimedia Commons, public domain.
+          </figcaption>
+        </figure>
         <div class="find-body">
           <div>
             <p>
@@ -416,6 +400,30 @@
         <p>
           Vintage bicycles are meant to be ridden, not hung up and admired from the doorway. That includes prewar and postwar American balloon-tire cruisers from Schwinn, Shelby, Colson, Elgin, Columbia and others, as well as English three-speeds, classic roadsters, high-wheelers, and antique bikes. Group rides run all over the United States; find one, oil the chain, and take the long way home.
         </p>
+        <div class="ride-photos">
+          <figure class="ride-lineup">
+            <img
+              src="/images/vintage-bicycle-ride-lineup.jpg"
+              width="1280"
+              height="960"
+              alt="A row of vintage balloon-tire bicycles lined up at a group ride"
+              loading="lazy"
+            />
+            <figcaption class="photo-caption">Photo: Skyline Sundries</figcaption>
+          </figure>
+          <figure class="ride-b6">
+            <img
+              src="/images/schwinn-1949-b6.jpg"
+              width="1920"
+              height="1440"
+              alt="A two-tone green and ivory 1949 Schwinn B6 balloon-tire bicycle with springer fork and whitewall tires"
+              loading="lazy"
+            />
+            <figcaption class="photo-caption">
+              1949 Schwinn B6 in two-tone green and ivory. Photograph: Michael Evangelho, Skyline Sundries.
+            </figcaption>
+          </figure>
+        </div>
         <ul class="ride-links">
           <li><a href="http://cyclonecoaster.com" target="_blank" rel="noopener">Cyclone Coaster, Long Beach, CA</a> — a vintage bicycle ride on the first Sunday of every month since 2006.</li>
           <li><a href="https://www.thewheelmen.org/" target="_blank" rel="noopener">The Wheelmen</a> — a national antique bicycle club with rides and meets.</li>
@@ -487,6 +495,21 @@
               with the subject Subscribe.
             </p>
           </noscript>
+        </div>
+      </section>
+
+      <section class="next-issue wrap" aria-labelledby="next-issue-heading">
+        <div class="panel">
+          <p class="eyebrow">Coming next</p>
+          <h2 id="next-issue-heading">Next Issue</h2>
+          <p class="double-issue">A double issue</p>
+          <p>
+            The next issue is ’80s style, Tech &amp; Music, and it is a double issue.
+          </p>
+          <p>
+            If you are interested in contributing, contact Skyline Sundries at
+            <a href="mailto:skylinesundries@gmail.com">skylinesundries@gmail.com</a>.
+          </p>
         </div>
       </section>
     </main>
