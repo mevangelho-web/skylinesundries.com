@@ -24,12 +24,10 @@
     />
     <link rel="stylesheet" crossorigin href="/assets/styles-DJW2NWPA.css">
       <style>
-      .visitor-counter{margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);font-family:var(--serif);font-size:.9rem;font-variant:small-caps;letter-spacing:.12em;color:var(--ink-soft)}
             .nav-join-btn{border:1px solid var(--ink);background:transparent;color:var(--ink) !important;padding:.28rem .75rem;border-radius:2px;font-weight:600;text-decoration:none !important}
       .nav-join-btn:hover{background:var(--ink);color:var(--paper) !important}
       .swap-cta-banner{margin:1.5rem 0 2rem;padding:1.35rem 1.5rem;border:1px solid var(--rule);background:var(--paper-warm,#f6f3ec);border-radius:4px}
       .swap-cta-banner .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
-      .visitor-counter [data-visitor-count]{font-variant-numeric:tabular-nums lining-nums;letter-spacing:.06em}
     </style>
   </head>
   <body>
@@ -118,34 +116,22 @@
           <a href="/privacy/">Privacy Policy</a>
         </nav>
       </div>
-        <div class="wrap">
-      <p class="visitor-counter" data-visitor-counter hidden>Visitors: <span data-visitor-count></span></p>
       <script>
         (function () {
-          var box = document.querySelector("[data-visitor-counter]");
-          if (!box || !window.fetch) return;
-          var out = box.querySelector("[data-visitor-count]");
+          if (!window.fetch) return;
           var base = "https://abacus.jasoncameron.dev/";
           var key = "skylinesundries-com/visitors";
           var seen = false;
           try { seen = sessionStorage.getItem("ss-visited") === "1"; } catch (e) {}
-          function show(n) {
-            if (typeof n !== "number" || !isFinite(n)) return;
-            out.textContent = n.toLocaleString("en-US");
-            box.hidden = false;
-          }
-          function getCount(r) { return r.ok ? r.json() : Promise.reject(r.status); }
-          fetch(base + (seen ? "get/" : "hit/") + key)
-            .then(getCount)
-            .catch(function () { return seen ? Promise.reject() : fetch(base + "get/" + key).then(getCount); })
-            .then(function (d) {
-              show(d && d.value);
+          if (seen) return;
+          fetch(base + "hit/" + key)
+            .then(function (r) {
+              if (!r.ok) return Promise.reject(r.status);
               try { sessionStorage.setItem("ss-visited", "1"); } catch (e) {}
             })
             .catch(function () {});
         })();
       </script>
-      </div>
   </footer>
   </body>
 </html>

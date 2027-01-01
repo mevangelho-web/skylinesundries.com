@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Visit count · Skyline Sundries</title>
+    <meta name="description" content="Private visit count for Skyline Sundries." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" crossorigin href="/assets/styles-DJW2NWPA.css">
+    <style>
+      .nav-join-btn{border:1px solid var(--ink);background:transparent;color:var(--ink) !important;padding:.28rem .75rem;border-radius:2px;font-weight:600;text-decoration:none !important}
+      .nav-join-btn:hover{background:var(--ink);color:var(--paper) !important}
+      .private-count{margin:1.4rem 0 0;font-family:var(--serif);font-size:clamp(2.4rem,6vw,3.6rem);font-variant-numeric:tabular-nums lining-nums;letter-spacing:.04em;color:var(--ink)}
+      .private-count-note{margin:.6rem 0 0;color:var(--ink-soft)}
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <p class="issue-kicker">Independent publication · Auburn, California</p>
+        <p class="masthead"><a href="/">Skyline Sundries</a></p>
+        <p class="masthead-sub">Heritage Goods, Vintage Iron &amp; Cabins · Issue No. 1 · December 2026</p>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Issue No. 1</a>
+          <a href="/vintage-swap/">The Vintage Swap</a>
+          <a href="/articles/">Articles</a>
+          <a href="/about/">About</a>
+          <a href="https://skyline-swap.apps.grok.bot/forum">Forums</a>
+          <a class="nav-join-btn" href="https://skyline-swap.apps.grok.bot/signup">Join the Swap</a>
+          <a href="/advertise/">Advertise</a>
+          <a href="/disclosure/">Disclosure</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <header class="page-intro">
+        <p class="eyebrow">Private</p>
+        <h1>Visit count</h1>
+        <p class="deck">This page is for the site owner. It is not linked from the public site.</p>
+      </header>
+      <div class="prose">
+        <p class="private-count" data-private-count>Loading…</p>
+        <p class="private-count-note" data-private-status>Reading the current total.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p><strong>Skyline Sundries</strong> · Issue No. 1 · December 2026</p>
+          <p>
+            Independent curation from Auburn, California.
+            <a href="/about/">About the publication</a>.
+            As an Amazon Associate I earn from qualifying purchases.
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/">Issue No. 1</a>
+          <a href="/vintage-swap/">The Vintage Swap</a>
+          <a href="/articles/">Articles</a>
+          <a href="/about/">About</a>
+          <a href="https://skyline-swap.apps.grok.bot/forum">Forums</a>
+          <a href="/advertise/">Advertise</a>
+          <a href="/disclosure/">Disclosure</a>
+          <a href="/privacy/">Privacy Policy</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        var out = document.querySelector("[data-private-count]");
+        var status = document.querySelector("[data-private-status]");
+        if (!out || !window.fetch) {
+          if (out) out.textContent = "Unavailable";
+          if (status) status.textContent = "This browser cannot load the count.";
+          return;
+        }
+        fetch("https://abacus.jasoncameron.dev/get/skylinesundries-com/visitors")
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (d) {
+            var n = d && d.value;
+            if (typeof n !== "number" || !isFinite(n)) return Promise.reject();
+            out.textContent = n.toLocaleString("en-US");
+            if (status) status.textContent = "Current recorded visits. Opening this page does not add a visit.";
+          })
+          .catch(function () {
+            out.textContent = "Unavailable";
+            if (status) status.textContent = "The count could not be loaded. Try again in a moment.";
+          });
+      })();
+    </script>
+  </body>
+</html>
